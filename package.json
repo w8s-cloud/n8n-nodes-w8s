@@ -1,0 +1,33 @@
+{
+	"name": "n8n-nodes-w8s",
+	"version": "0.1.0",
+	"description": "n8n nodes for w8s: start, follow, cancel and rerun pipeline runs, and trigger on finished runs",
+	"license": "MIT",
+	"homepage": "https://github.com/w8s-cloud/n8n-nodes-w8s#readme",
+	"keywords": ["n8n-community-node-package", "w8s", "ci", "kubernetes"],
+	"author": { "name": "w3t", "url": "https://www.w8s.cloud" },
+	"repository": { "type": "git", "url": "https://github.com/w8s-cloud/n8n-nodes-w8s.git" },
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix"
+	},
+	"files": ["dist"],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": ["dist/credentials/W8sOAuth2Api.credentials.js"],
+		"nodes": ["dist/nodes/W8s/W8s.node.js", "dist/nodes/W8s/W8sTrigger.node.js"]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.56.4",
+		"eslint": "9.29.0",
+		"n8n-workflow": "2.47.2",
+		"prettier": "3.6.2",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
